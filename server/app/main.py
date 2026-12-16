@@ -56,6 +56,9 @@ app.include_router(weather_router, tags=["weather"])
 ### Index loop ###
 @app.on_event("startup")
 def start_index_loop():
+    if os.getenv("ENABLE_INDEX_SCHEDULER", "true").lower() not in {"1", "true", "yes"}:
+        print("Background indexing disabled by configuration")
+        return
     thread = threading.Thread(target=index_loop, daemon=True)
     thread.start()
 
